@@ -1,0 +1,61 @@
+{
+  "id": "017",
+  "type": "play",
+  "contract": {
+    "level": 6,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "SA",
+      "SK",
+      "S8",
+      "S7",
+      "CQ",
+      "CJ",
+      "D10",
+      "D9",
+      "D8",
+      "HA"
+    ],
+    [
+      "SQ",
+      "SJ",
+      "CA",
+      "CK",
+      "C9",
+      "C8",
+      "C7",
+      "DA",
+      "DK",
+      "D7"
+    ],
+    [
+      "S10",
+      "S9",
+      "C10",
+      "DQ",
+      "DJ",
+      "HK",
+      "HQ",
+      "HJ",
+      "H10",
+      "H9"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 4,
+    "explanation": "Create a spade void to hold the declarer to six tricks instead of seven."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 17,
+  "sourceQuestion": "Заказано 6 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Если делать ренонс в пиках, то играющий берет 6 взяток, иначе 7."
+}

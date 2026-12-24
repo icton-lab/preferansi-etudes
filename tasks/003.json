@@ -1,0 +1,61 @@
+{
+  "id": "003",
+  "type": "play",
+  "contract": {
+    "level": 8,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "SQ",
+      "S10",
+      "S9",
+      "S8",
+      "S7",
+      "DK",
+      "HA",
+      "HQ",
+      "HJ",
+      "H10"
+    ],
+    [
+      "SA",
+      "SK",
+      "CK",
+      "CQ",
+      "CJ",
+      "C10",
+      "C9",
+      "C8",
+      "DA",
+      "H9"
+    ],
+    [
+      "SJ",
+      "CA",
+      "C7",
+      "DQ",
+      "DJ",
+      "D10",
+      "D9",
+      "D8",
+      "D7",
+      "HK"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 3,
+    "explanation": "Lead a spade; the declarer ruffs. Lead the king of hearts and overtake it with the ace, then lead another spade."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 3,
+  "sourceQuestion": "Заказано 8 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Пика, играющий козыряет, король червей и перебить тузом, опять в пику три взятки."
+}

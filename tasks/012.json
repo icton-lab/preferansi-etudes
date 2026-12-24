@@ -1,0 +1,61 @@
+{
+  "id": "012",
+  "type": "play",
+  "contract": {
+    "level": 7,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "C10",
+      "C9",
+      "C8",
+      "C7",
+      "DA",
+      "DQ",
+      "D8",
+      "D7",
+      "HK",
+      "HJ"
+    ],
+    [
+      "SA",
+      "SK",
+      "SQ",
+      "SJ",
+      "CA",
+      "CK",
+      "CQ",
+      "CJ",
+      "H10",
+      "H9"
+    ],
+    [
+      "S10",
+      "S9",
+      "S8",
+      "S7",
+      "DK",
+      "DJ",
+      "D10",
+      "D9",
+      "HA",
+      "HQ"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 6,
+    "explanation": "Creating a spade void using a heart entry gives the declarer six tricks. Leading into the declarer's trumps instead holds the declarer to four tricks."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 12,
+  "sourceQuestion": "Заказано 7 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Если делать ренонс в пиках при помощи передачи хода на черву, то играющий берет 6 взяток. Если же ходить под козыря, то только 4."
+}

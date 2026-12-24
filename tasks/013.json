@@ -1,0 +1,61 @@
+{
+  "id": "013",
+  "type": "play",
+  "contract": {
+    "level": 7,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "SQ",
+      "SJ",
+      "S10",
+      "S9",
+      "C7",
+      "D10",
+      "D9",
+      "D8",
+      "HA",
+      "HK"
+    ],
+    [
+      "SA",
+      "SK",
+      "CK",
+      "CJ",
+      "C10",
+      "C9",
+      "C8",
+      "DA",
+      "DK",
+      "D7"
+    ],
+    [
+      "S8",
+      "S7",
+      "CA",
+      "CQ",
+      "DQ",
+      "DJ",
+      "HQ",
+      "HJ",
+      "H10",
+      "H9"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 3,
+    "explanation": "The defenders must lead trumps twice. Otherwise the declarer takes eight tricks, because the queen of clubs is discarded on the third diamond."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 13,
+  "sourceQuestion": "Заказано 7 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Вистующим надо два раза козырнуть, тогда игрок берет 7 взяток. Иначе восемь, так как дама треф падает на третью бубну."
+}

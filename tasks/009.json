@@ -1,0 +1,61 @@
+{
+  "id": "009",
+  "type": "play",
+  "contract": {
+    "level": 7,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "S8",
+      "S7",
+      "CA",
+      "C7",
+      "DQ",
+      "DJ",
+      "D10",
+      "D9",
+      "HQ",
+      "HJ"
+    ],
+    [
+      "SA",
+      "SQ",
+      "SJ",
+      "CK",
+      "CQ",
+      "CJ",
+      "C10",
+      "C9",
+      "C8",
+      "DK"
+    ],
+    [
+      "SK",
+      "S10",
+      "S9",
+      "DA",
+      "D8",
+      "D7",
+      "HA",
+      "HK",
+      "H10",
+      "H9"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 4,
+    "explanation": "Lead spades to create a void. If the declarer plays the ace and leads a trump, lead spades twice. If the declarer plays the queen, win with the king and return a spade. The declarer leads trump; lead a diamond, win with the ace, then lead a spade and ruff."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 9,
+  "sourceQuestion": "Заказано 7 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Лучший ход вистующих в пику - с целью сделать ренонс в пиках; если игрок положет туза и козырнет, то вистующий ходит два раза в пику (4 взятки). Если игрок положит даму, то вистующий бъет королем и отвечает в пику, игрок козырнет, вистующий в бубну, бъет тузом, ходит в пику и бъет козырем - 4 взятки."
+}

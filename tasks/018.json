@@ -1,0 +1,61 @@
+{
+  "id": "018",
+  "type": "play",
+  "contract": {
+    "level": 6,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "SA",
+      "S9",
+      "S8",
+      "S7",
+      "CA",
+      "CK",
+      "D9",
+      "D8",
+      "HQ",
+      "H9"
+    ],
+    [
+      "SK",
+      "SQ",
+      "C10",
+      "C9",
+      "C8",
+      "C7",
+      "DA",
+      "DK",
+      "HA",
+      "HK"
+    ],
+    [
+      "SJ",
+      "S10",
+      "CQ",
+      "CJ",
+      "DQ",
+      "DJ",
+      "D10",
+      "HJ",
+      "H10",
+      "H8"
+    ]
+  ],
+  "discard": [
+    "D7",
+    "H7"
+  ],
+  "solution": {
+    "defenderTricks": 4,
+    "explanation": "Ace of spades, then a low spade; the declarer ruffs. Lead another spade. The defenders take three trump tricks instead of just two club tricks."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 18,
+  "sourceQuestion": "Заказано 6 треф.Сколько взяток берут вистующие ? Снос :7 бубей и 7 червей.",
+  "sourceAnswer": "Туз пик, маленькая пика, игрок козыряет, пика - у вистующих берут три козыря, иначе делают только две трефы - 4 взятки."
+}

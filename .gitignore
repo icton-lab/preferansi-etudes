@@ -1,0 +1,5 @@
+﻿*.bak
+*.original.html
+*.zip
+editor.html
+js/editor.js

@@ -1,0 +1,61 @@
+{
+  "id": "002",
+  "type": "play",
+  "contract": {
+    "level": 7,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "SA",
+      "S10",
+      "S9",
+      "S8",
+      "C9",
+      "C8",
+      "D7",
+      "HK",
+      "HJ",
+      "H10"
+    ],
+    [
+      "SK",
+      "SQ",
+      "SJ",
+      "CA",
+      "CK",
+      "CQ",
+      "CJ",
+      "C10",
+      "DK",
+      "DQ"
+    ],
+    [
+      "S7",
+      "C7",
+      "DA",
+      "DJ",
+      "D10",
+      "D9",
+      "D8",
+      "HA",
+      "HQ",
+      "H9"
+    ]
+  ],
+  "discard": [
+    "H8",
+    "H7"
+  ],
+  "solution": {
+    "defenderTricks": 4,
+    "explanation": "Ace of spades, then another spade; ace of diamonds, then another diamond."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 2,
+  "sourceQuestion": "Заказано 7 треф.Сколько взяток берут вистующие ? Снос :8 и 7 червей.",
+  "sourceAnswer": "Туз пик и опять в пику, туз бубен и опять в бубну - 4 взятки."
+}

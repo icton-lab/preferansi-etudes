@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preferansi Etudes</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--felt:#174d3b;--panel:#19252d;--line:#40515d;--yellow:#ffeb00;--ink:#f8fafc;--blue:#38bdf8;--red:#ff6470}
+html{overflow-anchor:none;scrollbar-gutter:stable}
+body{margin:0;background:#101c23;color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:12px;display:grid;grid-template-columns:172px minmax(0,1fr) 220px;grid-template-rows:auto 1fr;grid-template-areas:"settings game controls" ". game actions";gap:10px;align-items:start}
+section,aside{margin:0;min-width:0}
+#settings,#controls,#actions{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+#settings{grid-area:settings;display:flex;flex-direction:column;gap:14px}
+#settings label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:600}
+#settings input{width:18px;height:18px;accent-color:var(--yellow);margin:0}
+#controls{grid-area:controls;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#controls button{flex:1 1 auto}
+#start{background:var(--yellow);color:#172026;border-color:var(--yellow)}
+#status{width:100%;font-size:17px;font-weight:750;color:var(--yellow);padding-top:6px;min-height:30px;overflow-wrap:anywhere}
+#error{grid-column:1/-1;color:#ffc8bd;white-space:pre-wrap;margin:0}
+#error:empty{display:none}
+button,select{font:inherit;padding:8px 10px;border:1px solid #83939e;border-radius:7px;background:#f8fafc;color:#16242e;font-weight:600;min-height:36px}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#actions{grid-area:actions;min-height:80px;max-height:420px;overflow:auto;align-content:start;display:flex;flex-wrap:wrap;gap:5px}
+#actions button{padding:6px 9px;min-height:36px;font-size:15px}
+#game{grid-area:game;background:var(--felt);border:1px solid #386b58;border-radius:14px;padding:10px;min-width:0;min-height:560px}
+.opponents{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player{background:#20343b;border:2px solid transparent;border-radius:8px;padding:8px;min-width:0}
+.player.active{
+    border-color:var(--yellow);
+    box-shadow:inset 0 0 12px #ffeb0044;
+}
+.player h2::before{
+    content:"\25B6";
+    display:inline-block;
+    flex:0 0 20px;
+    color:var(--yellow);
+    font-size:20px;
+    visibility:hidden;
+}
+.player.active h2::before{
+    visibility:visible;
+}
+.player.active h2{
+    color:var(--yellow);
+}
+#p0.active h2::before{
+    content:"\25B2";
+}
+.player h2{display:flex;align-items:center;gap:7px;font-size:16px;line-height:1.3;margin:0 0 7px;min-height:24px}
+.player-decision{color:var(--yellow);font-size:15px;font-weight:750}
+.trick-pile{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:19px;font-weight:750;white-space:nowrap}
+.pile-card{display:inline-block;width:23px;height:15px;border:1px solid #e6eff8;border-radius:3px;background:repeating-linear-gradient(45deg,#2458a6,#2458a6 3px,#3877c4 3px,#3877c4 6px);box-shadow:2px 2px 0 #143f79}
+.cards{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:36px}
+.card{background:#fff;color:#171c22;border:2px solid transparent;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;min-width:0;width:44px;height:62px;flex:0 0 auto;padding:0;text-align:center;font-weight:800;font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0;box-shadow:0 2px 3px #0003}
+.card.heart{color:#d51d32}.card.diamond{color:#175bc4}.card.club,.card.spade{color:#161616}
+.card.selected{border-color:var(--yellow);background:#fff8a6;box-shadow:0 0 0 2px #202b34}
+button.card:hover:not(:disabled){border-color:var(--yellow);transform:translateY(-2px)}
+.card.back{background:repeating-linear-gradient(45deg,#2255a2,#2255a2 3px,#3678c7 3px,#3678c7 6px);border:2px solid #d9e8ff;color:transparent}
+.opponents .player{min-height:90px}
+.opponents .cards{gap:2px;min-height:44px}
+.opponents .card{width:calc((100% - 18px)/10);max-width:31px;height:44px;font-size:14px}
+#p0{min-height:108px}
+#p0 .cards{min-height:62px}
+#info{height:23px;line-height:23px;text-align:center;color:var(--ink);font-weight:800;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#talon{height:55px;min-height:55px;gap:5px;font-size:16px;font-weight:700}
+#talon .card{width:30px;height:43px;font-size:15px}
+#firstMove{min-height:25px;line-height:25px;text-align:center;color:var(--yellow);font-weight:750;font-size:16px;overflow-wrap:anywhere}
+#trick{position:relative;display:grid;grid-template-columns:minmax(36px,1fr) minmax(0,360px) minmax(36px,1fr);grid-template-rows:auto 65px;align-items:center;justify-items:center;min-height:0;margin:0 auto 5px;max-width:620px}
+#poolSheet{grid-column:2;grid-row:1;width:100%;padding:0;position:relative;align-self:center}
+#poolSheet svg{display:block;width:100%;height:auto;max-width:360px;margin:auto;overflow:visible}
+#poolSheet text{font-variant-numeric:tabular-nums}
+.played-card{display:flex;justify-content:center;align-items:center}
+.played-1{grid-column:1;grid-row:1}
+.played-2{grid-column:3;grid-row:1}
+.played-0{grid-column:2;grid-row:2}
+.score-key{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;font-size:12px;font-weight:750;line-height:1.3;margin-top:3px}
+.score-key .pool{color:#7dd3fc}.score-key .gora{color:#ffadb5}.score-key .whists{color:#f8fafc}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:6px}
+@media(max-width:1050px){
+ main{grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto auto 1fr;grid-template-areas:"settings controls" "game actions" "game ."}
+ #settings{flex-direction:row;flex-wrap:wrap;align-items:center}
+}
+@media(min-width:1051px) and (max-height:760px){#trick{grid-template-columns:minmax(36px,1fr) minmax(0,320px) minmax(36px,1fr)}}
+@media(max-width:650px){
+ main{display:flex;flex-direction:column;gap:5px;padding:5px}
+ #settings,#controls,#game,#actions{width:100%}
+ #settings,#controls{padding:7px;gap:6px}
+ #settings label{font-size:14px}
+ #settings select,#controls button{min-height:32px;padding:5px 8px;font-size:14px}
+ #status{padding-top:0;min-height:22px;font-size:15px}
+ #game{padding:5px;border-radius:9px;min-height:0}
+ .opponents{gap:5px}
+ .opponents .player{min-height:70px;padding:4px}
+ .player h2{font-size:14px;gap:3px}
+ .player-decision{font-size:12px}
+ .trick-pile{font-size:15px;gap:4px}
+ .pile-card{width:16px;height:11px}
+ .opponents .cards{min-height:30px;gap:1px}
+ .opponents .card{width:calc((100% - 9px)/10);max-width:25px;height:29px;font-size:10px;border-width:1px;border-radius:3px}
+ #talon{height:42px;min-height:42px;font-size:14px}
+ #talon .card{width:25px;height:35px;font-size:13px}
+ #info{font-size:17px;height:22px;line-height:22px}
+ #firstMove{font-size:14px;min-height:23px;line-height:23px}
+ #trick{grid-template-columns:38px minmax(0,1fr) 38px;grid-template-rows:auto 45px;max-width:430px}
+ .played-card .card{width:35px;height:44px;font-size:17px}
+ #p0{min-height:82px;padding:5px}
+ #p0 .cards{gap:2px;min-height:47px}
+ #p0 .card{width:calc((100% - 18px)/10);max-width:45px;height:47px;font-size:clamp(12px,4.2vw,20px);border-radius:4px}
+ #p0 .cards:has(.card:nth-child(11)) .card{width:calc((100% - 22px)/12);font-size:clamp(11px,3.5vw,17px)}
+ #actions{max-height:145px;padding:7px;min-height:48px}
+ .score-key{font-size:11px}
+}
+
+/* Compact playing area: the Prikup and contract sit beside the score sheet. */
+#tableArea{--pool-size:clamp(220px,calc(100dvh - 334px),360px);display:grid;grid-template-columns:minmax(0,1fr) var(--pool-size) minmax(0,1fr);grid-template-rows:auto;margin-top:5px;align-items:start}
+#trick{grid-area:1/1/2/4;width:100%;max-width:none;grid-template-columns:minmax(0,1fr) var(--pool-size) minmax(0,1fr);margin:0 0 3px}
+#talon{grid-area:1/1/2/2;align-self:start;z-index:1;height:auto;min-height:50px;padding:3px 4px;align-content:center}
+#roundStatus{grid-area:1/3/2/4;align-self:start;padding:4px 5px;z-index:1;min-width:0}
+#info{white-space:normal;height:auto;min-height:23px;line-height:1.3;overflow-wrap:anywhere}
+#firstMove{line-height:1.35;min-height:24px}
+@media(min-width:901px){#game{min-height:0}}
+@media(max-width:900px){
+ #tableArea{--pool-size:min(68%,360px);grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+ #talon{grid-area:1/1/2/2}
+ #roundStatus{grid-area:1/2/2/3}
+ #trick{grid-area:2/1/3/3;grid-template-columns:minmax(36px,1fr) minmax(0,68%) minmax(36px,1fr)}
+}
+@media(max-width:650px){
+ #trick{grid-template-columns:38px minmax(0,1fr) 38px;grid-template-rows:auto 45px;max-width:430px;justify-self:center}
+ #talon{font-size:14px;min-height:42px}
+ #roundStatus{padding:2px}
+ #info{font-size:16px;line-height:1.25}
+ #firstMove{font-size:13px;line-height:1.3}
+}
+#pwaStatus{width:100%;font-size:13px;color:#7dd3fc;font-weight:600;line-height:1.35}
+#pwaStatus:empty{display:none}
+#installApp{background:#f8fafc;color:#16242e}
+.played-card.fly-in{
+    animation:cardFly 200ms ease-out both;
+}
+.played-1{--fly-x:-90px;--fly-y:-100px}
+.played-2{--fly-x:90px;--fly-y:-100px}
+.played-0{--fly-x:0px;--fly-y:120px}
+
+@keyframes cardFly{
+    from{
+        transform:translate(var(--fly-x),var(--fly-y));
+        opacity:0.5;
+    }
+    to{
+        transform:translate(0,0);
+        opacity:1;
+    }
+}
+@media(prefers-reduced-motion:reduce){
+    .played-card.fly-in{animation:none}
+}
+/* Compact trick area */
+#trick{
+    grid-template-columns:repeat(3,64px);
+    grid-template-rows:72px 72px;
+    justify-content:center;
+    min-height:144px;
+}
+
+#poolDialog{
+    width:min(390px,95vw);
+    max-height:90dvh;
+    padding:12px;
+    background:#20343b;
+    color:#fff;
+    border:1px solid #83939e;
+    border-radius:12px;
+}
+
+#poolDialog::backdrop{
+    background:#0009;
+}
+
+#poolDialog #poolSheet{
+    width:100%;
+}
+
+#closeScore{
+    width:100%;
+    margin-top:10px;
+}
+
+@media(max-width:650px){
+    #trick{
+        grid-template-columns:repeat(3,48px);
+        grid-template-rows:52px 52px;
+        min-height:104px;
+    }
+}
+/* Four-color card design */
+.card.club{color:#269b45}
+.card.spade{color:#161616}
+
+.card:not(.back){
+    flex-direction:column;
+    gap:0;
+    line-height:1;
+}
+
+.card-rank{
+    font-size:1em;
+    font-weight:750;
+    line-height:1;
+}
+
+.card-suit{
+    font-family:Arial,"Segoe UI Symbol",sans-serif;
+    font-size:1.5em;
+    line-height:1;
+}
+
+.opponents .card-suit{
+    font-size:1.65em;
+}
+
+@media(max-width:650px){
+    .card-rank{font-size:.85em}
+    .card-suit{font-size:1.35em}
+    .opponents .card-suit{font-size:1.5em}
+}
+.contract-suit{
+    display:inline-block;
+    font-size:1.55em;
+    font-weight:900;
+    line-height:1;
+    vertical-align:-0.08em;
+}
+.contract-suit.spade{color:#ffffff}
+.contract-suit.club{color:#4ade80}
+.contract-suit.diamond{color:#60a5fa}
+.contract-suit.heart{color:#ff5252}
+
+main {
+    max-width: 1000px;
+    display: block;
+}
+
+#game {
+    min-height: 0;
+}
+
+#controls {
+    margin-bottom: 10px;
+}
+
+#question {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+#roundStatus {
+    text-align: center;
+    padding: 12px;
+}
+
+#solution {
+    margin-top: 10px;
+    background: #19252d;
+    border: 1px solid #4ade80;
+    border-radius: 8px;
+    padding: 14px;
+    line-height: 1.6;
+}
+
+#trick {
+    margin: 0 auto 10px;
+}
+
+#discard {
+    text-align: center;
+    color: #a8c8bc;
+    padding: 10px;
+}
+
+.opponents .card {
+    width: calc((100% - 20px)/10);
+    max-width: 40px;
+    height: 57px;
+    font-size: 18px;
+}
+
+@media(max-width:650px) {
+    .opponents .card {
+        width: calc((100% - 8px)/5);
+        max-width: 36px;
+        height: 45px;
+        font-size: 15px;
+    }
+}
+
+</style>
+</head>
+<body>
+<main>
+
+<section id="controls">
+    <button id="prev">Previous</button>
+    <button id="next">Next</button>
+    <button id="undo">Undo</button>
+    <button id="restart">Restart</button>
+    <button id="showSolution">Solution</button>
+    <span id="status">Loading...</span>
+</section>
+
+<section id="game">
+    <div id="question"></div>
+
+    <div class="opponents">
+        <section id="p1" class="player"></section>
+        <section id="p2" class="player"></section>
+    </div>
+
+    <div id="roundStatus">
+        <div id="info"></div>
+        <div id="firstMove"></div>
+    </div>
+
+    <div id="trick"></div>
+
+    <section id="p0" class="player"></section>
+
+    <div id="discard"></div>
+</section>
+
+<section id="solution" hidden></section>
+
+<p id="error" role="alert"></p>
+
+<div style="text-align:center;padding:15px;color:#a8c8bc">
+    <div style="font-size:22px;font-weight:800;color:#4ade80">
+        Preferansi Etudes
+    </div>
+    <div style="font-size:12px">
+        Exclusively for My Friends
+    </div>
+    <div style="font-size:11px">by Shalx</div>
+<div style="font-size:12px;margin-top:8px">
+    Historical collection (1923):
+    <a href="https://lib.ru/BRIDGE/pref.txt"
+       target="_blank" rel="noopener"
+       style="color:#7dd3fc">Lib.ru</a>
+</div>
+</div>
+
+</main>
+
+<script src="./js/etudes.js"></script>
+<script src="./js/ui.js"></script>
+</body>
+</html>

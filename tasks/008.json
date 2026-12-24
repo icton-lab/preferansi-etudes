@@ -1,0 +1,61 @@
+{
+  "id": "008",
+  "type": "play",
+  "contract": {
+    "level": 9,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "S9",
+      "S8",
+      "CA",
+      "DA",
+      "DK",
+      "DQ",
+      "HK",
+      "HJ",
+      "H10",
+      "H9"
+    ],
+    [
+      "SA",
+      "SK",
+      "SQ",
+      "SJ",
+      "S10",
+      "CK",
+      "CQ",
+      "CJ",
+      "C10",
+      "C9"
+    ],
+    [
+      "S7",
+      "C8",
+      "C7",
+      "DJ",
+      "D10",
+      "D9",
+      "D8",
+      "D7",
+      "HA",
+      "HQ"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 2,
+    "explanation": "Lead a spade; the declarer ruffs. Lead another spade."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 8,
+  "sourceQuestion": "Заказано 9 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Пика, игрок козыряет, опять пика - 2 взятки."
+}

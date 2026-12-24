@@ -1,0 +1,61 @@
+{
+  "id": "006",
+  "type": "play",
+  "contract": {
+    "level": 6,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "S10",
+      "S9",
+      "CK",
+      "D9",
+      "D8",
+      "HK",
+      "HQ",
+      "HJ",
+      "H10",
+      "H9"
+    ],
+    [
+      "SK",
+      "SJ",
+      "CA",
+      "C10",
+      "C9",
+      "C8",
+      "C7",
+      "DA",
+      "DK",
+      "D7"
+    ],
+    [
+      "SA",
+      "SQ",
+      "S8",
+      "S7",
+      "CQ",
+      "CJ",
+      "DQ",
+      "DJ",
+      "D10",
+      "HA"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 4,
+    "explanation": "Ace and queen of spades, then a spade for the declarer to ruff, then the eight of spades."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 6,
+  "sourceQuestion": "Заказано 6 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Туз и дама пик, пика - играющий козыряет, восемь пик - 4 взятки."
+}

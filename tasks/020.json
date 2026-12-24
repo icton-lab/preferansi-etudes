@@ -1,0 +1,61 @@
+{
+  "id": "020",
+  "type": "play",
+  "contract": {
+    "level": 6,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "S10",
+      "S9",
+      "S8",
+      "S7",
+      "CQ",
+      "CJ",
+      "DA",
+      "DQ",
+      "HA",
+      "HJ"
+    ],
+    [
+      "SK",
+      "SJ",
+      "CA",
+      "CK",
+      "C9",
+      "C8",
+      "C7",
+      "DK",
+      "DJ",
+      "H9"
+    ],
+    [
+      "SA",
+      "SQ",
+      "C10",
+      "D10",
+      "D9",
+      "D8",
+      "D7",
+      "HK",
+      "HQ",
+      "H10"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 6,
+    "explanation": "Lead spades twice, transfer the lead with hearts, then lead another spade. The declarer takes four tricks rather than five."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 20,
+  "sourceQuestion": "Заказано 6 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Два раза в пику, передача на черву, опять в пику, игрок берет 4 взятки, иначе 5."
+}

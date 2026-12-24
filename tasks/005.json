@@ -1,0 +1,61 @@
+{
+  "id": "005",
+  "type": "play",
+  "contract": {
+    "level": 6,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "S9",
+      "S8",
+      "S7",
+      "C10",
+      "C9",
+      "DK",
+      "D7",
+      "HA",
+      "HQ",
+      "H10"
+    ],
+    [
+      "SK",
+      "SJ",
+      "S10",
+      "CA",
+      "CK",
+      "CQ",
+      "CJ",
+      "DA",
+      "DQ",
+      "HJ"
+    ],
+    [
+      "SA",
+      "SQ",
+      "C8",
+      "C7",
+      "DJ",
+      "D10",
+      "D9",
+      "D8",
+      "HK",
+      "H9"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 5,
+    "explanation": "Lead spades twice, then the king of hearts overtaken with the ace, then another spade."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 5,
+  "sourceQuestion": "Заказано 6 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Два раза в пику, король червей и перебить тузом, опять в пику - 5 взяток."
+}

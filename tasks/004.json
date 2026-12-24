@@ -1,0 +1,61 @@
+{
+  "id": "004",
+  "type": "play",
+  "contract": {
+    "level": 7,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "SA",
+      "C8",
+      "C7",
+      "DK",
+      "DJ",
+      "D10",
+      "D9",
+      "D8",
+      "H10",
+      "H9"
+    ],
+    [
+      "SK",
+      "SQ",
+      "SJ",
+      "S10",
+      "CA",
+      "CK",
+      "CQ",
+      "CJ",
+      "DA",
+      "HK"
+    ],
+    [
+      "S9",
+      "S8",
+      "S7",
+      "C10",
+      "C9",
+      "DQ",
+      "D7",
+      "HA",
+      "HQ",
+      "HJ"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 3,
+    "explanation": "Ace of spades, a heart overtaken with the ace, then another spade."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 4,
+  "sourceQuestion": "Заказано 7 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Туз пик, черва, перебить тузом, пика - 3 взятки."
+}

@@ -1,0 +1,61 @@
+{
+  "id": "015",
+  "type": "play",
+  "contract": {
+    "level": 6,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "S8",
+      "CK",
+      "CQ",
+      "C7",
+      "DA",
+      "DJ",
+      "D10",
+      "HQ",
+      "HJ",
+      "H10"
+    ],
+    [
+      "SA",
+      "S9",
+      "S7",
+      "CA",
+      "CJ",
+      "C10",
+      "C9",
+      "C8",
+      "DK",
+      "D7"
+    ],
+    [
+      "SK",
+      "SQ",
+      "SJ",
+      "S10",
+      "DQ",
+      "D9",
+      "D8",
+      "HA",
+      "HK",
+      "H9"
+    ]
+  ],
+  "discard": [
+    "H7",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 5,
+    "explanation": "Create a spade void to hold the declarer to five tricks. Without a trump lead, the declarer takes six because two defending trumps are discarded on spades."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 15,
+  "sourceQuestion": "Заказано 6 треф.Сколько взяток берут вистующие ? Снос :7 и 8 червей.",
+  "sourceAnswer": "Если делать ренонс в пиках, то играющий берет 5 взяток, если не козырнуть, то игрок берет 6 взяток, так как два козыря вистующего падают на пику."
+}

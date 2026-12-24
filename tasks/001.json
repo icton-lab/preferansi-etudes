@@ -1,0 +1,61 @@
+{
+  "id": "001",
+  "type": "play",
+  "contract": {
+    "level": 8,
+    "trump": "C"
+  },
+  "question": "How many tricks can the defenders take?",
+  "declarer": 1,
+  "firstPlayer": 0,
+  "hands": [
+    [
+      "SA",
+      "S10",
+      "S9",
+      "S8",
+      "C8",
+      "C7",
+      "DQ",
+      "DJ",
+      "D7",
+      "H7"
+    ],
+    [
+      "SK",
+      "SQ",
+      "SJ",
+      "CA",
+      "CK",
+      "CQ",
+      "CJ",
+      "DA",
+      "DK",
+      "HK"
+    ],
+    [
+      "S7",
+      "C10",
+      "C9",
+      "D10",
+      "D9",
+      "D8",
+      "HA",
+      "HQ",
+      "HJ",
+      "H10"
+    ]
+  ],
+  "discard": [
+    "H9",
+    "H8"
+  ],
+  "solution": {
+    "defenderTricks": 3,
+    "explanation": "Ace of spades, then a low spade."
+  },
+  "source": "pref-zadachi.txt",
+  "sourceNumber": 1,
+  "sourceQuestion": "Заказано 8 треф.Сколько взяток берут вистующие ? Снос :9 и 8 червей.",
+  "sourceAnswer": "Туз пик, маленькая пика - 3 взятки."
+}
