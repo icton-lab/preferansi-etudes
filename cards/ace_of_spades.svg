@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150">
+<rect x="0.5" y="0.5" width="99" height="149"
+ rx="6" fill="#fffdf8" stroke="#d4d0c8"/>
+<g fill="#111111">
+<g font-family="Arial,sans-serif" font-weight="bold"
+ font-size="25">
+<text x="7" y="27">A</text>
+<g transform="translate(17 42) scale(.22)">
+<path d="M0 -35 C-8 -21 -28 -9 -28 7 C-28 24 -10 28 -3 13 C-4 26 -9 30 -15 33 H15 C9 30 4 26 3 13 C10 28 28 24 28 7 C28 -9 8 -21 0 -35Z"/>
+</g>
+<g transform="rotate(180 50 75)">
+<text x="7" y="27">A</text>
+<g transform="translate(17 42) scale(.22)">
+<path d="M0 -35 C-8 -21 -28 -9 -28 7 C-28 24 -10 28 -3 13 C-4 26 -9 30 -15 33 H15 C9 30 4 26 3 13 C10 28 28 24 28 7 C28 -9 8 -21 0 -35Z"/>
+</g>
+</g>
+</g>
+<g transform="translate(50 75) scale(.95)">
+<path d="M0 -35 C-8 -21 -28 -9 -28 7 C-28 24 -10 28 -3 13 C-4 26 -9 30 -15 33 H15 C9 30 4 26 3 13 C10 28 28 24 28 7 C28 -9 8 -21 0 -35Z"/>
+</g>
+</g>
+</svg>

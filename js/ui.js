@@ -71,7 +71,27 @@ function cardElement(code, action = null) {
     symbol.className = "card-suit";
     symbol.textContent = symbols[suit];
 
+    const suitName = {
+    S:'spades', C:'clubs',
+    D:'diamonds', H:'hearts'
+}[suit.toUpperCase()];
+
+const rankName = {
+    J:'jack', Q:'queen', K:'king', A:'ace'
+}[code.slice(1).toUpperCase()] || code.slice(1);
+
+const img = document.createElement("img");
+img.className = "classic-card";
+img.src = "./cards/" + rankName + "_of_" + suitName + ".svg";
+img.alt = code;
+img.draggable = false;
+
+img.onerror = () => {
+    img.remove();
     el.append(rank, symbol);
+};
+
+el.append(img);
 
     if (action) el.onclick = action;
 
